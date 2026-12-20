@@ -1,0 +1,1426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little More of You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090812;
+    --plum: #171126;
+    --gold: #C6A46B;
+    --gold-light: #E4C887;
+    --cream: #F4EEE8;
+    --muted: #D8CED1;
+    --lavender: #B7A9C9;
+    --paper: #EAE0D3;
+    --ink: #514239;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.memories-page {
+    min-height: 100vh;
+    position: relative;
+    padding: 75px 24px 90px;
+    background-image: url('gallery bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    isolation: isolate;
+}
+
+/* Purple overlay removed so the background image stays clear. */
+
+.content {
+    width: min(1100px,100%);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 58px;
+    animation: fadeUp 1.2s ease both;
+}
+
+.chapter {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(38px,6vw,66px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--cream);
+    letter-spacing: -1.5px;
+}
+
+.title-divider {
+    width: 105px;
+    height: 1px;
+    margin: 24px auto 22px;
+    background: linear-gradient(90deg,transparent,var(--gold),transparent);
+    box-shadow: 0 0 10px rgba(198,164,107,.35);
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: .3px;
+}
+
+/* ==========================================
+   VIDEO GALLERY
+   ORIGINAL VIDEO SECTION DESIGN PRESERVED
+   ========================================== */
+
+.video-section {
+    margin-bottom: 76px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-title {
+    font-family: 'Playfair Display',serif;
+    font-size: 27px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--cream);
+}
+
+.section-subtitle {
+    margin-top: 7px;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--lavender);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px;
+    align-items: start;
+    justify-items: center;
+}
+
+.video-card {
+    width: 100%;
+    max-width: 280px;
+    min-width: 0;
+    animation: fadeUp .9s ease both;
+}
+
+.video-card.hidden {
+    display: none;
+}
+
+.video-frame {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center,rgba(48,32,60,.65),rgba(23,17,38,.98));
+    border: 1px solid rgba(198,164,107,.38);
+    border-radius: 13px;
+    box-shadow:
+        0 0 12px rgba(198,164,107,.08),
+        0 12px 35px rgba(0,0,0,.28);
+    transition: border-color .35s ease,box-shadow .35s ease,transform .35s ease;
+}
+
+.video-card:hover .video-frame {
+    border-color: rgba(228,200,135,.8);
+    box-shadow:
+        0 0 18px rgba(198,164,107,.15),
+        0 15px 38px rgba(0,0,0,.35);
+    transform: translateY(-3px);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #090812;
+}
+
+.video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--lavender);
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center,rgba(198,164,107,.07),transparent 70%);
+}
+
+.video-placeholder-icon {
+    font-size: 32px;
+    color: var(--gold);
+    opacity: .85;
+}
+
+.placeholder-label {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+}
+
+.placeholder-note {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--muted);
+    opacity: .75;
+}
+
+.video-caption {
+    text-align: center;
+    padding: 14px 5px 0;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* ==========================================
+   NEW SCRAPBOOK PHOTO GALLERY
+   ========================================== */
+
+.photo-section {
+    margin-top: 30px;
+    position: relative;
+}
+
+.photo-section .section-heading {
+    margin-bottom: 38px;
+}
+
+.photo-section .section-title {
+    font-size: clamp(27px,4vw,35px);
+}
+
+.scrapbook-intro {
+    text-align: center;
+    font-family: 'Caveat',cursive;
+    font-size: 19px;
+    color: var(--gold-light);
+    margin-top: 12px;
+    transform: rotate(-2deg);
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    width: fit-content;
+    margin: 0 auto 45px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 19px;
+    border: 1px solid rgba(198,164,107,.35);
+    border-radius: 50px;
+    background: rgba(23,17,38,.72);
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.music-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(198,164,107,.65);
+    border-radius: 50%;
+    color: var(--gold-light);
+    background: rgba(198,164,107,.1);
+    cursor: pointer;
+    font-size: 12px;
+    transition: .3s ease;
+}
+
+.music-button:hover {
+    background: rgba(198,164,107,.23);
+    transform: scale(1.07);
+}
+
+.music-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.music-title {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+}
+
+.music-status {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.music-bars {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 19px;
+    margin-left: 3px;
+}
+
+.music-bars span {
+    display: block;
+    width: 2px;
+    height: 5px;
+    border-radius: 5px;
+    background: var(--gold);
+}
+
+.music-player.playing .music-bars span {
+    animation: musicWave .7s ease-in-out infinite alternate;
+}
+
+.music-bars span:nth-child(2) { animation-delay: .2s; }
+.music-bars span:nth-child(3) { animation-delay: .4s; }
+.music-bars span:nth-child(4) { animation-delay: .1s; }
+
+@keyframes musicWave {
+    from { height: 4px; }
+    to { height: 17px; }
+}
+
+/* SCRAPBOOK LAYOUT */
+
+.scrapbook {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 12px;
+}
+
+.scrapbook::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+        transparent,
+        rgba(198,164,107,.16) 10%,
+        rgba(198,164,107,.16) 90%,
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* ROWS */
+
+.memory-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    margin-bottom: 45px;
+    position: relative;
+}
+
+.memory-row:nth-child(even) .memory-photo {
+    order: 2;
+}
+
+.memory-row:nth-child(even) .memory-note {
+    order: 1;
+}
+
+/* PHOTO FRAME */
+
+.memory-photo {
+    position: relative;
+    width: 100%;
+    max-width: 245px;
+    justify-self: center;
+    padding: 11px 11px 29px;
+    background: var(--paper);
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.32),
+        0 2px 5px rgba(0,0,0,.15);
+    transition: transform .4s ease,box-shadow .4s ease;
+    animation: fadeUp 1s ease both;
+}
+
+.memory-photo:hover {
+    transform: rotate(0deg) translateY(-5px) !important;
+    box-shadow: 0 17px 38px rgba(0,0,0,.4);
+    z-index: 3;
+}
+
+.memory-photo.polaroid {
+    transform: rotate(-3deg);
+}
+
+.memory-photo.vintage {
+    background: #DCCDBB;
+    padding: 8px;
+    border: 1px solid rgba(198,164,107,.7);
+    transform: rotate(2deg);
+}
+
+.memory-photo.golden {
+    background: #EDE3D7;
+    padding: 10px;
+    transform: rotate(-2deg);
+}
+
+.photo-inner {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    background: #30243A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-photo.vintage .photo-inner {
+    border: 1px solid rgba(112,82,60,.35);
+}
+
+.photo-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #100D17;
+}
+
+.photo-inner img:not([src]),
+.photo-inner img[src=""] {
+    display: none;
+}
+
+.photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--gold-light);
+    background:
+        radial-gradient(circle,rgba(198,164,107,.13),transparent 70%);
+}
+
+.photo-fallback span:first-child {
+    font-size: 25px;
+}
+
+.photo-fallback span:last-child {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.photo-label {
+    text-align: center;
+    padding-top: 10px;
+    font-family: 'Caveat',cursive;
+    color: var(--ink);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.memory-photo.vintage .photo-label,
+.memory-photo.golden .photo-label {
+    padding: 8px 0 4px;
+}
+
+/* WASHI TAPE */
+
+.tape {
+    position: absolute;
+    width: 65px;
+    height: 19px;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    background: rgba(198,164,107,.55);
+    opacity: .8;
+    z-index: 2;
+}
+
+.tape.pink {
+    background: rgba(185,140,151,.6);
+    transform: translateX(-50%) rotate(5deg);
+}
+
+.tape.lavender {
+    background: rgba(160,143,178,.65);
+    transform: translateX(-50%) rotate(-7deg);
+}
+
+/* QUOTE NOTES */
+
+.memory-note {
+    max-width: 310px;
+    justify-self: center;
+    width: 100%;
+    padding: 25px 22px;
+    position: relative;
+    background: rgba(235,224,211,.96);
+    color: var(--ink);
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+    transform: rotate(1.5deg);
+}
+
+.memory-note:nth-child(even) {
+    transform: rotate(-1.5deg);
+}
+
+.note-top {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    color: #97734C;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.note-quote {
+    font-family: 'Cormorant Garamond',serif;
+    font-size: clamp(20px,2.5vw,25px);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+    color: #514239;
+}
+
+.note-heart {
+    text-align: center;
+    color: #A17B58;
+    font-size: 15px;
+    margin-top: 13px;
+}
+
+.note-tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(3deg);
+    width: 58px;
+    height: 16px;
+    background: rgba(183,169,201,.65);
+}
+
+/* SMALL DECORATIONS */
+
+.scrap-star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 19px;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.star-one {
+    top: 4%;
+    left: 4%;
+}
+
+.star-two {
+    top: 35%;
+    right: 4%;
+}
+
+.star-three {
+    bottom: 18%;
+    left: 6%;
+}
+
+.scrap-caption {
+    font-family: 'Caveat',cursive;
+    font-size: 19px;
+    color: var(--lavender);
+    text-align: center;
+    margin: 12px 0 35px;
+    transform: rotate(-2deg);
+}
+
+/* FINAL PHOTO ROW */
+
+.final-memories {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    align-items: start;
+    max-width: 760px;
+    margin: 65px auto 0;
+}
+
+.final-memories .memory-photo {
+    max-width: 190px;
+    width: 100%;
+    justify-self: center;
+}
+
+.final-memories .memory-photo:nth-child(1) {
+    transform: rotate(-4deg);
+}
+
+.final-memories .memory-photo:nth-child(2) {
+    transform: rotate(3deg);
+    margin-top: 22px;
+}
+
+.final-memories .memory-photo:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+    margin-top: 78px;
+    animation: fadeUp 1.2s ease both;
+}
+
+.closing-line {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(19px,3vw,25px);
+    font-style: italic;
+    color: var(--cream);
+}
+
+.closing-heart {
+    display: block;
+    margin-top: 17px;
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.bottom-divider {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    opacity: .65;
+    margin: 25px auto;
+}
+
+.continue-text {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+.continue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 28px;
+    padding: 13px 30px;
+    border: 1px solid rgba(198,164,107,.65);
+    border-radius: 50px;
+    color: var(--gold-light);
+    background: rgba(198,164,107,.06);
+    font-family: 'DM Sans',sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-decoration: none;
+    transition: background .35s ease,border-color .35s ease,box-shadow .35s ease,transform .35s ease;
+}
+
+.continue-button span {
+    font-size: 15px;
+    line-height: 1;
+    transition: transform .35s ease;
+}
+
+.continue-button:hover {
+    background: rgba(198,164,107,.14);
+    border-color: var(--gold-light);
+    box-shadow: 0 0 20px rgba(198,164,107,.12);
+    transform: translateY(-2px);
+}
+
+.continue-button:hover span {
+    transform: translateX(4px);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TABLET */
+
+@media (max-width:760px) {
+    .memories-page {
+        padding: 60px 20px 75px;
+        background-attachment: scroll;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 22px;
+    }
+
+    .video-card {
+        max-width: 280px;
+    }
+
+    .memory-row {
+        gap: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width:480px) {
+    .memories-page {
+        padding: 52px 17px 65px;
+    }
+
+    .header {
+        margin-bottom: 43px;
+    }
+
+    .chapter {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 19px;
+    }
+
+    .video-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 14px;
+    }
+
+    .video-card {
+        max-width: none;
+    }
+
+    .video-frame {
+        border-radius: 10px;
+    }
+
+    .video-caption {
+        font-size: 16px;
+    }
+
+    .video-section {
+        margin-bottom: 60px;
+    }
+
+    .memory-row {
+        gap: 13px;
+        margin-bottom: 32px;
+    }
+
+    .memory-photo {
+        max-width: 165px;
+        padding: 8px 8px 23px;
+    }
+
+    .memory-photo.vintage,
+    .memory-photo.golden {
+        padding: 7px;
+    }
+
+    .photo-label {
+        font-size: 16px;
+    }
+
+    .memory-note {
+        padding: 17px 12px;
+    }
+
+    .note-top {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+    }
+
+    .note-quote {
+        font-size: 18px;
+    }
+
+    .note-heart {
+        margin-top: 8px;
+    }
+
+    .tape {
+        width: 48px;
+        height: 15px;
+    }
+
+    .final-memories {
+        gap: 12px;
+        margin-top: 45px;
+    }
+
+    .final-memories .memory-photo {
+        max-width: 130px;
+        padding: 7px 7px 20px;
+    }
+
+    .final-memories .photo-label {
+        font-size: 14px;
+    }
+
+    .scrap-caption {
+        font-size: 17px;
+    }
+
+    .closing {
+        margin-top: 58px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width:340px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-card {
+        max-width: 250px;
+    }
+
+    .memory-row {
+        gap: 9px;
+    }
+
+    .memory-photo {
+        max-width: 145px;
+    }
+
+    .note-quote {
+        font-size: 16px;
+    }
+
+    .final-memories .memory-photo {
+        max-width: 110px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="memories-page">
+<div class="content">
+
+    <!-- PAGE INTRO -->
+
+    <header class="header">
+
+        <div class="chapter">
+            ✦ JUST FOR YOU ✦
+        </div>
+
+        <h1 class="main-title">
+            A Little More of You.
+        </h1>
+
+        <div class="title-divider"></div>
+
+        <p class="subtitle">
+            Some moments deserve to stay a little longer.
+        </p>
+
+    </header>
+
+
+    <!-- =================================
+         BIRTHDAY VIDEOS
+         ORIGINAL SECTION - LEFT UNCHANGED
+         ================================= -->
+
+    <section class="video-section">
+
+        <div class="section-heading">
+
+            <h2 class="section-title">
+                Little birthday films.
+            </h2>
+
+            <p class="section-subtitle">
+                A few moments, captured in time.
+            </p>
+
+        </div>
+
+
+        <div class="video-grid">
+
+            <!-- VIDEO 01 -->
+            <div class="video-card">
+
+                <div class="video-frame">
+
+                    <video controls playsinline preload="metadata">
+                        <source src="birthday-video-1.mp4" type="video/mp4">
+                    </video>
+
+                    <div class="video-placeholder">
+                        <span class="video-placeholder-icon">▷</span>
+                        <span class="placeholder-label">VIDEO 01</span>
+                        <span class="placeholder-note">Your first film</span>
+                    </div>
+
+                </div>
+
+                <p class="video-caption">A birthday moment ♡</p>
+
+            </div>
+
+
+            <!-- VIDEO 02 -->
+            <div class="video-card hidden">
+
+                <div class="video-frame">
+
+                    <video controls playsinline preload="metadata">
+                        <source src="birthday-video-2.mp4" type="video/mp4">
+                    </video>
+
+                    <div class="video-placeholder">
+                        <span class="video-placeholder-icon">▷</span>
+                        <span class="placeholder-label">VIDEO 02</span>
+                        <span class="placeholder-note">Your second film</span>
+                    </div>
+
+                </div>
+
+                <p class="video-caption">Another little memory.</p>
+
+            </div>
+
+
+            <!-- VIDEO 03 -->
+            <div class="video-card hidden">
+
+                <div class="video-frame">
+
+                    <video controls playsinline preload="metadata">
+                        <source src="birthday-video-3.mp4" type="video/mp4">
+                    </video>
+
+                    <div class="video-placeholder">
+                        <span class="video-placeholder-icon">▷</span>
+                        <span class="placeholder-label">VIDEO 03</span>
+                        <span class="placeholder-note">Your third film</span>
+                    </div>
+
+                </div>
+
+                <p class="video-caption">One more for you. ♡</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCRAPBOOK PHOTO GALLERY
+         ================================= -->
+
+    <section class="photo-section">
+
+        <div class="section-heading">
+
+            <h2 class="section-title">
+                And these little moments...
+            </h2>
+
+            <p class="section-subtitle">
+                Little pieces worth keeping.
+            </p>
+
+            <p class="scrapbook-intro">
+                A few pages, filled with pieces of you ♡
+            </p>
+
+        </div>
+
+
+        <!-- BACKGROUND MUSIC -->
+
+        <div class="music-player" id="musicPlayer">
+
+            <button class="music-button" id="musicButton" aria-label="Play music">
+                ▶
+            </button>
+
+            <div class="music-details">
+                <span class="music-title">A LITTLE BACKGROUND MUSIC</span>
+                <span class="music-status" id="musicStatus">
+                    A melody for these memories.
+                </span>
+            </div>
+
+            <div class="music-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </div>
+
+        <audio id="galleryMusic" loop preload="none">
+            <source src="gallery music.mp3" type="audio/mpeg">
+        </audio>
+
+
+        <div class="scrapbook">
+
+            <span class="scrap-star star-one">✧</span>
+            <span class="scrap-star star-two">✦</span>
+            <span class="scrap-star star-three">✧</span>
+
+
+            <!-- MEMORY 01 -->
+
+            <div class="memory-row">
+
+                <div class="memory-photo polaroid">
+
+                    <div class="tape"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-1.jpg" alt="Memory 1">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 01</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">A little moment.</p>
+
+                </div>
+
+                <div class="memory-note">
+
+                    <div class="note-tape"></div>
+
+                    <p class="note-top">A LITTLE REMINDER</p>
+
+                    <p class="note-quote">
+                        Some people make ordinary moments feel a little more special.
+                    </p>
+
+                    <div class="note-heart">♡</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEMORY 02 -->
+
+            <div class="memory-row">
+
+                <div class="memory-photo vintage">
+
+                    <div class="tape pink"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-2.jpg" alt="Memory 2">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 02</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">One worth keeping.</p>
+
+                </div>
+
+                <div class="memory-note">
+
+                    <div class="note-tape"></div>
+
+                    <p class="note-top">SOMETHING TO KEEP</p>
+
+                    <p class="note-quote">
+                        If memories came in little boxes, I'd have a whole collection of you.
+                    </p>
+
+                    <div class="note-heart">✧</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEMORY 03 -->
+
+            <div class="memory-row">
+
+                <div class="memory-photo golden">
+
+                    <div class="tape lavender"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-3.jpg" alt="Memory 3">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 03</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">A favourite frame.</p>
+
+                </div>
+
+                <div class="memory-note">
+
+                    <div class="note-tape"></div>
+
+                    <p class="note-top">ONE LAST THOUGHT</p>
+
+                    <p class="note-quote">
+                        Here's to all the little moments that somehow become the biggest memories.
+                    </p>
+
+                    <div class="note-heart">♡</div>
+
+                </div>
+
+            </div>
+
+
+            <p class="scrap-caption">
+                And there are still so many little moments to keep...
+            </p>
+
+
+            <!-- FINAL THREE PHOTO FRAMES -->
+
+            <div class="final-memories">
+
+                <!-- PHOTO 04 -->
+
+                <div class="memory-photo polaroid">
+
+                    <div class="tape pink"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-4.jpg" alt="Memory 4">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 04</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">Kept close.</p>
+
+                </div>
+
+
+                <!-- PHOTO 05 -->
+
+                <div class="memory-photo vintage">
+
+                    <div class="tape"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-5.jpg" alt="Memory 5">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 05</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">A little piece.</p>
+
+                </div>
+
+
+                <!-- PHOTO 06 -->
+
+                <div class="memory-photo golden">
+
+                    <div class="tape lavender"></div>
+
+                    <div class="photo-inner">
+                        <img src="photo-6.jpg" alt="Memory 6">
+                        <div class="photo-fallback">
+                            <span>♡</span>
+                            <span>PHOTO 06</span>
+                        </div>
+                    </div>
+
+                    <p class="photo-label">And one more. ♡</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING - ORIGINAL DESIGN PRESERVED -->
+
+    <footer class="closing">
+
+        <p class="closing-line">
+            A few frames. A thousand little reasons to smile.
+        </p>
+
+        <span class="closing-heart">♡</span>
+
+        <div class="bottom-divider"></div>
+
+        <p class="continue-text">
+            There's still more...
+        </p>
+
+        <a href="closing.html" class="continue-button">
+            CONTINUE <span>→</span>
+        </a>
+
+    </footer>
+
+</div>
+</section>
+
+
+<!-- =================================
+     ORIGINAL VIDEO BEHAVIOUR
+     ================================= -->
+
+<script>
+document.querySelectorAll('.video-card').forEach((card, index) => {
+    const video = card.querySelector('video');
+    const placeholder = card.querySelector('.video-placeholder');
+
+    function hidePlaceholder() {
+        placeholder.style.display = 'none';
+    }
+
+    video.addEventListener('loadedmetadata', hidePlaceholder);
+    video.addEventListener('playing', hidePlaceholder);
+
+    video.addEventListener('error', () => {
+        placeholder.style.display = 'flex';
+    });
+
+    // Reveal the next video only after this video finishes.
+    video.addEventListener('ended', () => {
+        const nextCard = document.querySelectorAll('.video-card')[index + 1];
+
+        if (nextCard) {
+            nextCard.classList.remove('hidden');
+
+            const nextVideo = nextCard.querySelector('video');
+
+            nextVideo.load();
+
+            setTimeout(() => {
+                nextCard.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 300);
+        }
+    });
+});
+
+
+/* =================================
+   PHOTO PLACEHOLDERS
+   ================================= */
+
+document.querySelectorAll('.photo-inner').forEach(frame => {
+
+    const img = frame.querySelector('img');
+    const fallback = frame.querySelector('.photo-fallback');
+
+    function showPhoto() {
+        fallback.style.display = 'none';
+    }
+
+    function showFallback() {
+        fallback.style.display = 'flex';
+    }
+
+    img.addEventListener('load', showPhoto);
+    img.addEventListener('error', showFallback);
+
+    if (img.complete && img.naturalWidth > 0) {
+        showPhoto();
+    } else if (img.complete) {
+        showFallback();
+    }
+
+});
+
+
+/* =================================
+   SCRAPBOOK MUSIC PLAYER
+   Music is active only while the photo gallery is on screen.
+   ================================= */
+
+const galleryMusic = document.getElementById('galleryMusic');
+const musicButton = document.getElementById('musicButton');
+const musicPlayer = document.getElementById('musicPlayer');
+const musicStatus = document.getElementById('musicStatus');
+const photoSection = document.querySelector('.photo-section');
+
+let galleryIsVisible = false;
+let manuallyPaused = false;
+
+function updateMusicUI(playing) {
+    if (playing) {
+        musicButton.textContent = 'Ⅱ';
+        musicButton.setAttribute('aria-label', 'Pause music');
+        musicStatus.textContent = 'Playing softly for you ♡';
+        musicPlayer.classList.add('playing');
+    } else {
+        musicButton.textContent = '▶';
+        musicButton.setAttribute('aria-label', 'Play music');
+        musicStatus.textContent = 'A melody for these memories.';
+        musicPlayer.classList.remove('playing');
+    }
+}
+
+function playGalleryMusic() {
+    if (!galleryIsVisible || manuallyPaused) return;
+
+    galleryMusic.play().then(() => {
+        updateMusicUI(true);
+    }).catch(() => {
+        // Some browsers block sound until the visitor interacts with the page.
+        musicStatus.textContent = 'Tap play to start the music ♡';
+        updateMusicUI(false);
+    });
+}
+
+function stopGalleryMusic() {
+    galleryMusic.pause();
+    galleryMusic.currentTime = 0;
+    updateMusicUI(false);
+}
+
+musicButton.addEventListener('click', () => {
+    if (galleryMusic.paused) {
+        manuallyPaused = false;
+        if (galleryIsVisible) {
+            galleryMusic.play().then(() => updateMusicUI(true)).catch(() => {
+                musicStatus.textContent = 'Tap play to start the music ♡';
+                updateMusicUI(false);
+            });
+        }
+    } else {
+        manuallyPaused = true;
+        galleryMusic.pause();
+        updateMusicUI(false);
+    }
+});
+
+// Start automatically only when the visitor reaches the photo gallery.
+// Pause and reset completely as soon as they leave it (including returning to the videos).
+const galleryObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.target !== photoSection) return;
+
+        if (entry.isIntersecting) {
+            galleryIsVisible = true;
+            playGalleryMusic();
+        } else {
+            galleryIsVisible = false;
+            manuallyPaused = false;
+            stopGalleryMusic();
+        }
+    });
+}, { threshold: 0 });
+
+galleryObserver.observe(photoSection);
+
+galleryMusic.addEventListener('pause', () => updateMusicUI(false));
+galleryMusic.addEventListener('play', () => updateMusicUI(true));
+
+galleryMusic.addEventListener('error', () => {
+    musicStatus.textContent = 'Add your music file to the repository root.';
+    updateMusicUI(false);
+});
+
+</script>
+
+</body>
+</html>
